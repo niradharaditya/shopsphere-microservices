@@ -130,3 +130,7 @@ The manifests are a starting point, not proof of a working EKS deployment. Build
 4. Deploy and validate services on Kubernetes.
 5. Complete Jenkins CI/CD for image publishing and deployment.
 6. Add persistent storage, secrets management, monitoring, and logging.
+
+Screenshot (184).png
+Screenshot (185).png
+
