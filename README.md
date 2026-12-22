@@ -131,6 +131,9 @@ The manifests are a starting point, not proof of a working EKS deployment. Build
 5. Complete Jenkins CI/CD for image publishing and deployment.
 6. Add persistent storage, secrets management, monitoring, and logging.
 
-Screenshot (184).png
-Screenshot (185).png
+
+<img width="1280" height="848" alt="Screenshot (184)" src="https://github.com/user-attachments/assets/00bae14f-1546-4143-aad0-6bd73de8cc5d" />
+
+<img width="1098" height="528" alt="Screenshot (185)" src="https://github.com/user-attachments/assets/1a1f9bd8-5c37-4939-b090-c0a5d7654179" />
+
 
