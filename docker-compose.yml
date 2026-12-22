@@ -1,0 +1,81 @@
+services:
+  user-service:
+    build:
+      context: .
+      dockerfile: user-service/Dockerfile
+    expose: ["8082"]
+    networks: [shopnet]
+  product-service:
+    build:
+      context: .
+      dockerfile: product-service/Dockerfile
+    expose: ["8083"]
+    networks: [shopnet]
+  cart-service:
+    build:
+      context: .
+      dockerfile: cart-service/Dockerfile
+    expose: ["8084"]
+    networks: [shopnet]
+  order-service:
+    build:
+      context: .
+      dockerfile: order-service/Dockerfile
+    expose: ["8085"]
+    networks: [shopnet]
+  inventory-service:
+    build:
+      context: .
+      dockerfile: inventory-service/Dockerfile
+    expose: ["8086"]
+    networks: [shopnet]
+  review-service:
+    build:
+      context: .
+      dockerfile: review-service/Dockerfile
+    expose: ["8087"]
+    networks: [shopnet]
+  notification-service:
+    build:
+      context: .
+      dockerfile: notification-service/Dockerfile
+    expose: ["8088"]
+    networks: [shopnet]
+  payment-service:
+    build:
+      context: .
+      dockerfile: payment-service/Dockerfile
+    expose: ["8089"]
+    networks: [shopnet]
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    ports: ["8081:8081"]
+    environment:
+      USER_SERVICE_URL: http://user-service:8082
+      PRODUCT_SERVICE_URL: http://product-service:8083
+      CART_SERVICE_URL: http://cart-service:8084
+      ORDER_SERVICE_URL: http://order-service:8085
+      INVENTORY_SERVICE_URL: http://inventory-service:8086
+      REVIEW_SERVICE_URL: http://review-service:8087
+      NOTIFICATION_SERVICE_URL: http://notification-service:8088
+      PAYMENT_SERVICE_URL: http://payment-service:8089
+    depends_on:
+      - user-service
+      - product-service
+      - cart-service
+      - order-service
+      - inventory-service
+      - review-service
+      - notification-service
+      - payment-service
+    networks: [shopnet]
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [api-gateway]
+    networks: [shopnet]
+networks:
+  shopnet:
+    driver: bridge
